@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Речевой фитнес | Чистая речь с гидами-животными</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', 'Nunito', 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f0f7ed;
+      min-height: 100vh;
+      padding: 1.8rem 1.5rem;
+      color: #2c4a2e;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Стили для экранов */
+    .screen {
+      transition: opacity 0.3s ease;
+    }
+    .hidden-screen {
+      display: none;
+    }
+
+    /* Приветственный экран */
+    .welcome-screen {
+      text-align: center;
+      padding: 1rem 0 2rem;
+    }
+    .host-card {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2rem 2rem 2rem;
+      max-width: 550px;
+      margin: 0 auto;
+      box-shadow: 0 15px 30px rgba(0, 30, 0, 0.1);
+      border: 1px solid #cbe0c6;
+    }
+    .host-img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      border: 4px solid #b9d8b0;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+    .dialogue-box {
+      background: #f9fff7;
+      border-radius: 2rem;
+      padding: 1.2rem 1.5rem;
+      margin: 1.5rem 0;
+      border-left: 8px solid #6faa64;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .dialogue-text {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #2e5431;
+      margin-bottom: 0.5rem;
+    }
+    .dialogue-author {
+      font-weight: 600;
+      color: #4b7e48;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .action-host-btn {
+      background: #e4f0df;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2f713a;
+      padding: 0.7rem 1.6rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      margin-top: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .action-host-btn:hover {
+      background: #cfe3c8;
+      transform: scale(0.98);
+    }
+    .restart-btn {
+      background: #e4f0df;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2f713a;
+      padding: 0.7rem 1.6rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .restart-btn:hover {
+      background: #cfe3c8;
+      transform: scale(0.98);
+    }
+
+    /* Основной экран */
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      color: #2f6b3a;
+      font-weight: 700;
+      margin: 0;
+    }
+    .hero p {
+      color: #578b5c;
+      font-weight: 500;
+      margin: 0;
+    }
+    .return-host-main {
+      background: #e4f0df;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #2f713a;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .return-host-main:hover {
+      background: #cfe3c8;
+      transform: scale(0.97);
+    }
+
+    .guides {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      transition: all 0.2s;
+    }
+    .guides.single-guide-mode .animal-card {
+      display: none;
+    }
+    .guides.single-guide-mode .animal-card.active-guide {
+      display: block;
+      margin: 0 auto;
+    }
+
+    .animal-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.2rem 1rem 1.5rem;
+      width: 210px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 20px rgba(0, 30, 0, 0.08);
+      border: 1px solid #cfebcf;
+    }
+    .animal-card:hover {
+      transform: translateY(-5px);
+      border-color: #9bc49b;
+      box-shadow: 0 15px 24px -8px rgba(60, 100, 40, 0.2);
+    }
+    .animal-card.active-guide {
+      border: 3px solid #3c8d4c;
+      background: #fefffa;
+      box-shadow: 0 12px 22px -10px #3c8d4c40;
+    }
+    .animal-img {
+      width: 95px;
+      height: 95px;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #f0f9ec;
+      border: 2px solid #cbe5cb;
+    }
+    .animal-card h3 {
+      font-size: 1.5rem;
+      margin: 0.7rem 0 0.5rem;
+      font-weight: 700;
+      color: #2d6a3b;
+    }
+    .speech-bubble {
+      background: #f2f9ef;
+      border-radius: 1.2rem;
+      padding: 0.5rem 0.6rem;
+      font-size: 0.8rem;
+      color: #517a47;
+      border: 1px solid #cde2cd;
+      line-height: 1.3;
+      font-weight: 500;
+    }
+
+    /* Панель упражнений */
+    .exercises-panel {
+      background: rgba(255, 255, 245, 0.96);
+      border-radius: 2rem;
+      padding: 1.6rem 1.8rem 2rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      border: 1px solid #d8eace;
+      transition: all 0.2s;
+      display: none;
+      margin-top: 1rem;
+    }
+    .exercises-panel.visible {
+      display: block;
+      animation: fadeSlide 0.35s ease-out;
+    }
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .lang-header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #d4e8cf;
+      padding-bottom: 0.7rem;
+      gap: 10px;
+    }
+    .guide-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .lang-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #eef6ea;
+      border: 2px solid #bdd6b5;
+    }
+    .lang-header h2 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #356f3a;
+    }
+    .lang-header p {
+      background: #ecf6e8;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      color: #488a47;
+      font-weight: 500;
+    }
+    .back-button {
+      background: #e4f0df;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #2f713a;
+      padding: 0.45rem 1.2rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-button:hover {
+      background: #cfe3c8;
+      transform: scale(0.97);
+    }
+    .exercises-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .exercise-card {
+      background: #ffffff;
+      border-radius: 1.4rem;
+      padding: 1rem 1.3rem;
+      border: 1px solid #e2f0dd;
+    }
+    .exercise-card strong {
+      display: block;
+      font-size: 1.05rem;
+      color: #3f8847;
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+    }
+    .exercise-card p {
+      font-size: 0.93rem;
+      line-height: 1.4;
+      color: #415f3c;
+    }
+    .badge {
+      display: inline-block;
+      background: #eef5ea;
+      border-radius: 30px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #4b8343;
+      margin-top: 0.5rem;
+    }
+    .placeholder-message {
+      text-align: center;
+      padding: 1.8rem;
+      font-size: 1rem;
+      color: #7baa6e;
+      background: #fafef7;
+      border-radius: 1.8rem;
+    }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #87ab7c;
+      padding-top: 0.8rem;
+      border-top: 1px solid #deedd9;
+    }
+
+    /* всплывающие эмодзи */
+    .pop-emoji {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.4rem;
+      user-select: none;
+      z-index: 10000;
+      animation: popUp 0.7s ease-out forwards;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+    @keyframes popUp {
+      0% { opacity: 1; transform: scale(0.4) translateY(0); }
+      40% { opacity: 1; transform: scale(1.1) translateY(-15px); }
+      100% { opacity: 0; transform: scale(0.8) translateY(-40px); }
+    }
+
+    @media (max-width: 680px) {
+      .animal-card { width: 165px; padding: 0.9rem; }
+      .animal-img { width: 75px; height: 75px; }
+      .animal-card h3 { font-size: 1.3rem; }
+      .host-img { width: 110px; height: 110px; }
+      .dialogue-box { padding: 1rem; }
+      .lang-header h2 { font-size: 1.4rem; }
+      .pop-emoji { font-size: 1.2rem; }
+      .hero { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="container" id="appContainer">
+  <!-- ПРИВЕТСТВЕННЫЙ ЭКРАН (Филин) -->
+  <div id="welcomeScreen" class="screen welcome-screen">
+    <div class="host-card">
+      <img class="host-img" src="https://i.pinimg.com/1200x/73/50/f2/7350f295dadceabe332842ffbe77add8.jpg" alt="Мудрый филин">
+      <div class="dialogue-box" id="welcomeDialogue">
+        <div class="dialogue-text" id="dialogueText">
+          🌿 Привет, друг! Я — Филин Фил, хранитель речи. <br><br>
+          Здесь ты сможешь тренировать произношение на четырёх языках: английском, немецком, китайском и русском. 
+          Я подготовил для тебя четырёх замечательных гидов — зверей, которые помогут избавиться от акцента и сделать твою речь чёткой и красивой. 
+          Каждый гид приготовил специальные упражнения для речевого аппарата. 
+          Нажимай на любого зверя и начинай тренировку!
+        </div>
+        <div class="dialogue-author">
+          <span>🦉 Филин Фил</span>
+        </div>
+      </div>
+      <div id="hostButtonsContainer">
+        <button class="action-host-btn" id="goToGuidesBtn">🐾 К гидам</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОСНОВНОЙ ЭКРАН (гиды + упражнения) -->
+  <div id="mainScreen" class="screen hidden-screen">
+    <div class="hero">
+      <h1>🌿 Речевой фитнес</h1>
+      <p>Нажми на зверя-гида — выполняй упражнения</p>
+      <button class="return-host-main" id="returnToHostMainBtn">🐦 Вернуться к Филину</button>
+    </div>
+
+    <div class="guides" id="animalGuidesContainer">
+      <div class="animal-card" data-lang="english" data-name="Лев Лео">
+        <img class="animal-img" src="https://i.pinimg.com/736x/3d/88/44/3d8844d7beb63fbc68b36ef82a6f072e.jpg" alt="Лев английский" loading="lazy">
+        <h3>Английский</h3>
+        <div class="speech-bubble">🦁 «Я Лев Лео! Нажми, и я покажу упражнения»</div>
+      </div>
+      <div class="animal-card" data-lang="german" data-name="Орёл Фриц">
+        <img class="animal-img" src="https://i.pinimg.com/736x/8a/72/e4/8a72e45eb0dc1f28b250d64ad06dc21a.jpg" alt="Орёл немецкий" loading="lazy">
+        <h3>Немецкий</h3>
+        <div class="speech-bubble">🦅 «Орёл Фриц поможет! Нажми на меня»</div>
+      </div>
+      <div class="animal-card" data-lang="chinese" data-name="Панда Минь">
+        <img class="animal-img" src="https://i.pinimg.com/736x/f0/b5/38/f0b538fa00dda113029bd823f4bb2845.jpg" alt="Панда китайский" loading="lazy">
+        <h3>Китайский</h3>
+        <div class="speech-bubble">🐼 «Ни хао! Панда Минь ждёт тебя»</div>
+      </div>
+      <div class="animal-card" data-lang="russian" data-name="Медведь Миша">
+        <img class="animal-img" src="https://i.pinimg.com/1200x/f7/bd/76/f7bd76c7b7f7240abf2cf72254344cdb.jpg" alt="Медведь русский" loading="lazy">
+        <h3>Русский</h3>
+        <div class="speech-bubble">🐻 «Миша здесь. Нажимай и тренируй дикцию!»</div>
+      </div>
+    </div>
+
+    <div class="exercises-panel" id="exercisesPanel">
+      <div class="lang-header">
+        <div class="guide-info">
+          <img id="headerAvatar" class="lang-avatar" src="https://i.pinimg.com/736x/3d/88/44/3d8844d7beb63fbc68b36ef82a6f072e.jpg" alt="гид">
+          <h2 id="langTitle">Английский язык</h2>
+          <p id="guideHint">Гид: Лев Лео</p>
+        </div>
+        <button class="back-button" id="backToGuidesBtn">← Назад к гидам</button>
+      </div>
+      <div class="exercises-grid" id="exercisesList">
+        <div class="placeholder-message">✨ Нажми на гида, чтобы начать ✨</div>
+      </div>
+    </div>
+    <footer>🌱 Тренируй речь с удовольствием — каждый звук станет чётче</footer>
+  </div>
+</div>
+
+<script>
+  // ---------- РАСШИРЕННЫЕ УПРАЖНЕНИЯ (БЕЗ НЕПОДХОДЯЩИХ СЛОВ) ----------
+  const exercisesDatabase = {
+    english: {
+      name: "Английский",
+      guide: "Лев Лео",
+      imgUrl: "https://i.pinimg.com/736x/3d/88/44/3d8844d7beb63fbc68b36ef82a6f072e.jpg",
+      exercises: [
+        { title: "🗣️ Межзубный /θ/ (глухой)", description: "Кончик языка между зубами, выдохни воздух. Произнеси слова: three (три), thank (спасибо), thought (мысль), throw (бросать), thumb (большой палец), birthday (день рождения). Повтори каждое слово 5 раз. Затем фразы: 'I think three things', 'Thank you for the birthday gift'." },
+        { title: "🎤 Звонкий /ð/ (вибрация)", description: "Язык между зубами, добавь голос (ощути вибрацию). Слова: this (этот), that (тот), father (отец), mother (мать), brother (брат), weather (погода), together (вместе). Фразы: 'This weather is great', 'Father and mother are together'." },
+        { title: "👄 Губно-губной /w/", description: "Округли губы как для 'у' и быстро произнеси: wet (мокрый), why (почему), winter (зима), world (мир), wonderful (замечательный), walk (гулять). Скороговорка: 'Why would we wait when we want to walk? William went to the wet woods'." },
+        { title: "📢 Скороговорка для тренировки", description: "Произноси медленно и чётко: 'Three free throws through the hoop. Those brothers think that thing is worth thirty. The weather is wonderful, but we need water'." },
+        { title: "🎯 Долгие и краткие гласные /i:/ и /ɪ/", description: "Пары слов: sheep (овца) — ship (корабль), beach (пляж) — peach (персик), leave (уезжать) — live (жить), feel (чувствовать) — fill (наполнять), eat (есть) — it (оно), seat (сиденье) — sit (сидеть). Составь предложения: 'I feel sick, please fill the cup. He lives near the beach. Let's eat a peach!'" }
+      ]
+    },
+    german: {
+      name: "Немецкий",
+      guide: "Орёл Фриц",
+      imgUrl: "https://i.pinimg.com/736x/8a/72/e4/8a72e45eb0dc1f28b250d64ad06dc21a.jpg",
+      exercises: [
+        { title: "Ö — умлаут (как 'ё' с округлением)", description: "Язык спереди, губы трубочкой (как для О). Тренируй слова: schön (красивый), Löwe (лев), Köln (Кёльн), Öl (масло), möchten (хотеть), können (мочь). Фразы: 'Ich möchte ein schönes Öl', 'Die Löwen sind stark'." },
+        { title: "Ü — умлаут (как 'ю' без йотации)", description: "Язык как для 'и', губы как для 'у'. Слова: fünf (пять), Mühe (усилие), Tür (дверь), über (над), süß (сладкий), Übung (упражнение). Фразы: 'Fünf Übungen machen keine Mühe', 'Die Tür ist über dem Tisch'." },
+        { title: "Гортанная R (увулярная)", description: "Представь, что полощешь горло. Произнеси: rot (красный), Bruder (брат), Arbeit (работа), groß (большой), Rock (юбка), Riese (великан). Фразы: 'Der Bruder arbeitet im großen Raum', 'Der Riese trägt einen roten Rock'." },
+        { title: "Мягкий 'ich-Laut' (ch после i,e,ö,ü)", description: "Язык к нёбу, узкая щель. Слова: ich (я), Milch (молоко), durch (через), wirklich (действительно), Kirche (церковь), leicht (лёгкий). Фразы: 'Ich trinke Milch', 'Die Kirche ist wirklich schön'." },
+        { title: "Скороговорка Fischers Fritz", description: "Медленно, затем быстрее: 'Fischers Fritz fischt frische Fische, frische Fische fischt Fischers Fritz. Brauchst du frische Fische? Frag Fischer Fritz!'" }
+      ]
+    },
+    chinese: {
+      name: "Китайский (мандарин)",
+      guide: "Панда Минь",
+      imgUrl: "https://i.pinimg.com/736x/f0/b5/38/f0b538fa00dda113029bd823f4bb2845.jpg",
+      exercises: [
+        { title: "🎵 1-й тон (высокий ровный) — mā", description: "Голос остаётся на высокой ноте. Произнеси: mā (мама), tā (он/она), yī (один), xīng (звезда). Словосочетания: māma (мама), xīngxing (звезда). Тяни звук ровно, как струну." },
+        { title: "🎵 2-й тон (восходящий) — má", description: "Вопросительная интонация: от среднего к высокому. Слова: má (конопля), hé (и), shí (десять), rén (человек). Фраза: 'Nǐ máng ma?' (Ты занят?)" },
+        { title: "🎵 3-й тон (нисходяще-восходящий) — mǎ", description: "Сначала опускаем голос, затем поднимаем. Слова: mǎ (лошадь), hǎo (хорошо), lǎo (старый), bǐ (сравнивать). Фраза: 'Nǐ hǎo' (Здравствуй), 'Lǎo mǎ' (старая лошадь)." },
+        { title: "🎵 4-й тон (резкий нисходящий) — mà", description: "Коротко и твёрдо, как команда. Слова: mà (ругать), bù (нет), kàn (смотреть), dà (большой). Фраза: 'Bù kàn' (не смотреть), 'Dà rén' (взрослый)." },
+        { title: "Согласные zh, ch, sh (ретрофлексные)", description: "Язык заворачивается назад, как в русском 'ж' но мягче. Слова: zhōng (средний), chī (есть), shī (поэт), zhè (этот), cháng (длинный), shàng (верхний). Фразы: 'Wǒ chī fàn' (я ем), 'Zhè shì shī' (это поэт)." }
+      ]
+    },
+    russian: {
+      name: "Русский",
+      guide: "Медведь Миша",
+      imgUrl: "https://i.pinimg.com/1200x/f7/bd/76/f7bd76c7b7f7240abf2cf72254344cdb.jpg",
+      exercises: [
+        { title: "Шипящие Ш — Щ (твёрдый и мягкий)", description: "Ш: язык чашечкой, широкий. Щ: язык выше и длиннее. Пары слов: шар — щавель, шина — щи, шутка — щётка, машина — пища. Фразы: 'У Маши шар', 'На щи положили щавель'." },
+        { title: "Твёрдый и мягкий 'Л'", description: "Твёрдый л: язык опущен вниз. Мягкий ль: язык прижат к нёбу. Пары: лук — люк, угол — уголь, был — быль, стал — сталь. Предложения: 'Мы купили лук и люк', 'Это был уголь'." },
+        { title: "Смягчение согласных (т/д)", description: "Твёрдый 'том' → мягкий 'тётя', 'дом' → 'дятел', 'кот' → 'котята', 'сад' → 'сядь'. Следи за положением языка: при смягчении спинка языка поднимается к нёбу." },
+        { title: "Скороговорка про Карла и Клару", description: "«Карл у Клары украл кораллы, а Клара у Карла украла кларнет. Королева Клара строго карала Карла за кражу кораллов». Тренируем твёрдые Р и Л, скорость постепенно наращиваем." },
+        { title: "Дрожащий 'Р'", description: "Скажи «дррр» или «тррр», вибрируй кончиком языка. Слова: радость, трава, мороз, ворона, барабан, рыба. Фразы: 'Рыба в море', 'Радостная ворона', 'Трава зелёная'." }
+      ]
+    }
+  };
+
+  // ----- ЭЛЕМЕНТЫ DOM -----
+  const welcomeScreen = document.getElementById('welcomeScreen');
+  const mainScreen = document.getElementById('mainScreen');
+  const goToGuidesBtn = document.getElementById('goToGuidesBtn');
+  const returnToHostMainBtn = document.getElementById('returnToHostMainBtn');
+  const dialogueTextEl = document.getElementById('dialogueText');
+  const hostButtonsContainer = document.getElementById('hostButtonsContainer');
+
+  const guidesContainer = document.getElementById('animalGuidesContainer');
+  const allAnimalCards = document.querySelectorAll('#animalGuidesContainer .animal-card');
+  const exercisesPanel = document.getElementById('exercisesPanel');
+  const exercisesListDiv = document.getElementById('exercisesList');
+  const headerAvatar = document.getElementById('headerAvatar');
+  const langTitleSpan = document.getElementById('langTitle');
+  const guideHintSpan = document.getElementById('guideHint');
+  const backButton = document.getElementById('backToGuidesBtn');
+
+  // ---------- ВСПЛЫВАЮЩИЕ ЭМОДЗИ ----------
+  function popEmojiAt(x, y, emojiList) {
+    if (!emojiList || !emojiList.length) emojiList = ['✨', '🌱', '🍃', '💚', '⭐'];
+    const randomEmoji = emojiList[Math.floor(Math.random() * emojiList.length)];
+    const emojiDiv = document.createElement('div');
+    emojiDiv.className = 'pop-emoji';
+    emojiDiv.textContent = randomEmoji;
+    emojiDiv.style.left = `${x - 15}px`;
+    emojiDiv.style.top = `${y - 20}px`;
+    document.body.appendChild(emojiDiv);
+    setTimeout(() => { if (emojiDiv && emojiDiv.remove) emojiDiv.remove(); }, 700);
+  }
+
+  function getEmojisForLang(lang) {
+    const common = ['✨', '🌱', '🍃', '💚', '⭐', '🎤', '🗣️'];
+    if (lang === 'english') return [...common, '🦁', '🇬🇧', '🔤'];
+    if (lang === 'german') return [...common, '🦅', '🇩🇪', '📯'];
+    if (lang === 'chinese') return [...common, '🐼', '🇨🇳', '🎋'];
+    if (lang === 'russian') return [...common, '🐻', '🇷🇺', '📖'];
+    return common;
+  }
+
+  function popEmojiFromEvent(event, customLang = null) {
+    let clientX, clientY;
+    if (event.clientX && event.clientY) {
+      clientX = event.clientX;
+      clientY = event.clientY;
+    } else if (event.touches && event.touches[0]) {
+      clientX = event.touches[0].clientX;
+      clientY = event.touches[0].clientY;
+    } else {
+      const rect = event.currentTarget?.getBoundingClientRect();
+      if (rect) {
+        clientX = rect.left + rect.width / 2;
+        clientY = rect.top + rect.height / 2;
+      } else {
+        clientX = window.innerWidth / 2;
+        clientY = window.innerHeight / 2;
+      }
+    }
+    let langKey = customLang;
+    if (!langKey && event.currentTarget) {
+      langKey = event.currentTarget.getAttribute('data-lang');
+    }
+    const emojis = langKey ? getEmojisForLang(langKey) : ['✨', '🌿', '🍃', '💚', '⭐'];
+    popEmojiAt(clientX, clientY, emojis);
+  }
+
+  // ---------- УПРАВЛЕНИЕ ГИДАМИ ----------
+  function hideOtherGuides(selectedCard) {
+    guidesContainer.classList.add('single-guide-mode');
+    allAnimalCards.forEach(card => card.classList.remove('active-guide'));
+    selectedCard.classList.add('active-guide');
+  }
+
+  function showAllGuides() {
+    guidesContainer.classList.remove('single-guide-mode');
+    allAnimalCards.forEach(card => card.classList.remove('active-guide'));
+  }
+
+  function showExercisesForLanguage(langKey, selectedCard) {
+    const data = exercisesDatabase[langKey];
+    if (!data) return;
+    exercisesPanel.classList.add('visible');
+    headerAvatar.src = data.imgUrl;
+    headerAvatar.alt = data.guide;
+    langTitleSpan.textContent = `${data.name} язык`;
+    guideHintSpan.textContent = `Гид: ${data.guide}`;
+    const exercisesHtml = data.exercises.map((ex, idx) => `
+      <div class="exercise-card">
+        <strong>🎙️ ${ex.title}</strong>
+        <p>${ex.description}</p>
+        <span class="badge">упражнение ${idx+1}</span>
+      </div>
+    `).join('');
+    exercisesListDiv.innerHTML = exercisesHtml;
+    hideOtherGuides(selectedCard);
+  }
+
+  function resetMainScreenState() {
+    showAllGuides();
+    exercisesPanel.classList.remove('visible');
+    exercisesListDiv.innerHTML = '<div class="placeholder-message">✨ Нажми на гида, чтобы начать ✨</div>';
+  }
+
+  // ----- ОБРАБОТЧИК КЛИКА ПО ГИДУ -----
+  function onGuideClick(event) {
+    const targetCard = event.currentTarget;
+    const lang = targetCard.getAttribute('data-lang');
+    if (!lang || !exercisesDatabase[lang]) return;
+    popEmojiFromEvent(event, lang);
+    showExercisesForLanguage(lang, targetCard);
+    exercisesPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // ----- КНОПКА "НАЗАД К ГИДАМ" -----
+  function onBackClick(event) {
+    let x = event?.clientX, y = event?.clientY;
+    if (!x || !y) {
+      const rect = backButton.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    }
+    popEmojiAt(x, y, ['✨', '🌿', '⭐', '💚', '🔄']);
+    resetMainScreenState();
+  }
+
+  // ----- ВЕРНУТЬСЯ К ФИЛИНУ (прощание) -----
+  function returnToHostFromMain(event) {
+    let x = event?.clientX, y = event?.clientY;
+    if (!x || !y) {
+      const rect = returnToHostMainBtn.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    }
+    popEmojiAt(x, y, ['🦉', '🌿', '✨', '🍃', '💚']);
+    // Меняем текст диалога на прощальный
+    dialogueTextEl.innerHTML = `🦉 До скорого, друг! Буду рад снова встретиться!<br><br>Ты всегда можешь вернуться и продолжить тренировки с гидами. Желаю тебе чёткой и красивой речи! 👋`;
+    // Скрываем кнопку "К гидам" на прощальном экране
+    const goToBtn = document.getElementById('goToGuidesBtn');
+    if (goToBtn) goToBtn.style.display = 'none';
+    // Добавляем кнопку перезагрузки, чтобы можно было начать сначала (без кнопки "К гидам")
+    if (!document.getElementById('restartBtn')) {
+      const restartBtn = document.createElement('button');
+      restartBtn.id = 'restartBtn';
+      restartBtn.className = 'restart-btn';
+      restartBtn.innerHTML = '🔄 Начать заново';
+      restartBtn.addEventListener('click', () => {
+        popEmojiAt(window.innerWidth/2, window.innerHeight/2, ['🔄', '✨', '🌿']);
+        location.reload();
+      });
+      hostButtonsContainer.appendChild(restartBtn);
+    }
+    // Переключаем экраны
+    welcomeScreen.classList.remove('hidden-screen');
+    mainScreen.classList.add('hidden-screen');
+  }
+
+  // ----- ПЕРЕХОД К ГИДАМ (с приветственного экрана) -----
+  function goToGuides(event) {
+    let x = event?.clientX, y = event?.clientY;
+    if (!x || !y) {
+      const rect = goToGuidesBtn.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    }
+    popEmojiAt(x, y, ['✨', '🌿', '⭐', '🎉']);
+    // Восстанавливаем стандартное приветствие Филина
+    dialogueTextEl.innerHTML = `🌿 Привет, друг! Я — Филин Фил, хранитель речи. <br><br>
+          Здесь ты сможешь тренировать произношение на четырёх языках: английском, немецком, китайском и русском. 
+          Я подготовил для тебя четырёх замечательных гидов — зверей, которые помогут избавиться от акцента и сделать твою речь чёткой и красивой. 
+          Каждый гид приготовил специальные упражнения для речевого аппарата. 
+          Нажимай на любого зверя и начинай тренировку!`;
+    // Показываем кнопку "К гидам" обратно
+    const goToBtn = document.getElementById('goToGuidesBtn');
+    if (goToBtn) goToBtn.style.display = 'inline-flex';
+    // Удаляем кнопку перезагрузки, если она есть
+    const restartBtn = document.getElementById('restartBtn');
+    if (restartBtn) restartBtn.remove();
+    // Переключаем экраны
+    welcomeScreen.classList.add('hidden-screen');
+    mainScreen.classList.remove('hidden-screen');
+    resetMainScreenState();
+  }
+
+  // ----- НАЗНАЧАЕМ ОБРАБОТЧИКИ -----
+  goToGuidesBtn.addEventListener('click', goToGuides);
+  returnToHostMainBtn.addEventListener('click', returnToHostFromMain);
+  
+  allAnimalCards.forEach(card => {
+    card.addEventListener('click', onGuideClick);
+    card.setAttribute('tabindex', '0');
+    card.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
+  backButton.addEventListener('click', onBackClick);
+
+  // Начальное состояние
+  welcomeScreen.classList.remove('hidden-screen');
+  mainScreen.classList.add('hidden-screen');
+  resetMainScreenState();
+
+  // обработка ошибок изображений
+  document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', () => {
+      img.style.opacity = '0.7';
+      img.alt = "изображение персонажа";
+    });
+  });
+
+  window.addEventListener('load', () => {
+    document.body.style.opacity = '0';
+    document.body.style.transition = 'opacity 0.2s';
+    document.body.style.opacity = '1';
+  });
+</script>
+</body>
+</html>
